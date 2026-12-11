@@ -83,12 +83,12 @@ main{padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
       <button class="ib" id="patMore" title="Renommer, durée, supprimer" aria-label="Réglages du pattern">⋯</button>
     </div>
     <div class="grp" style="margin-left:auto">
-      <input class="txt" id="projName" aria-label="Nom du projet" maxlength="60">
+      <input class="txt" id="projName" aria-label="Nom du morceau" maxlength="60">
       <button class="ib" id="openBtn">Projets</button>
       <button class="ib" id="saveBtn">Enregistrer</button>
       <button class="btn li" id="publishBtn" hidden>Publier</button>
       <button class="btn" id="exportBtn">Exporter</button>
-      <button class="ib" id="helpBtn" title="Tutoriel" aria-label="Tutoriel">?</button>
+      <button class="ib" id="helpBtn" title="Aide : vidéo et tutoriel" aria-label="Aide">?</button>
     </div>
     <div class="grp" id="acct" hidden>
       <button class="ib" id="installBtn" hidden title="Installer Melodies Studio comme une application">Installer l’appli</button>
@@ -265,8 +265,23 @@ main{padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 <style>
 .dlg{position:fixed;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px;z-index:40}
 .dlg .panel{width:min(560px,100%);max-height:86vh;overflow:auto}
+.dlg .panel.wide{width:min(960px,100%)}
+.helpgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hcard{display:grid;gap:4px;text-align:left;padding:16px;border-radius:12px;border:1px solid var(--ln);background:var(--pn2)}
+.hcard:hover{border-color:var(--li)}
+.hcard b{font:700 16px Syne,sans-serif}
 .prow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
 .prow b{flex:1}
+.cur{background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:12px}
+.cur b{font-size:16px}
+.fold{border-top:1px solid var(--ln);padding:6px 0}
+.fold summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:8px 0;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::before{content:"▸";color:var(--li);transition:transform .15s}
+.fold[open] summary::before{transform:rotate(90deg)}
+.fold summary b{font:700 15px Syne,sans-serif}
+.fold .fa{margin-left:auto;display:flex;gap:12px}
+.fold .prow{padding-left:18px}
 .lnk{background:none;border:0;color:var(--mu);text-decoration:underline;padding:0}
 .pfield{display:grid;gap:6px;margin:10px 0}
 .tuto h3{font:800 22px Syne,sans-serif;margin:6px 0 8px}
@@ -776,6 +791,7 @@ $('#patMore').onclick=()=>{const p=pat();openDlg(`<div class="ph"><h2>Pattern</h
 };
 addEventListener('keydown',e=>{
   const mod=e.ctrlKey||e.metaKey;
+  if(mod&&e.key.toLowerCase()==='s'){e.preventDefault();saveSong(e.shiftKey);return}
   if(e.target.matches('input,select,textarea'))return;
   if(mod&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();return}
   if(mod&&e.key.toLowerCase()==='y'){e.preventDefault();redo();return}
@@ -794,8 +810,8 @@ addEventListener('keydown',e=>{
   else if(e.key==='F5'){e.preventDefault();setTab('playlist')}else if(e.key==='F6'){e.preventDefault();setTab('rack')}else if(e.key==='F7'){e.preventDefault();setTab('roll')}else if(e.key==='F8'){e.preventDefault();setTab('sounds')}else if(e.key==='F9'){e.preventDefault();setTab('mixer')}
   else if(e.key==='Escape')closeDlg();
 });
-function openDlg(html){$('#dlgBody').innerHTML=html;$('#dlg').hidden=false}
-function closeDlg(){if($('#dlg').classList.contains('lock'))return;$('#dlg').hidden=true}
+function openDlg(html){$('#dlgBody').classList.remove('wide');$('#dlgBody').innerHTML=html;$('#dlg').hidden=false}
+function closeDlg(){if($('#dlg').classList.contains('lock'))return;$('#dlg').querySelector('video')?.pause();$('#dlg').hidden=true}
 $('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'&&!$('#dlg').classList.contains('lock'))closeDlg()});
 
 /* ---------- tutoriel ---------- */
@@ -806,37 +822,89 @@ const TUTO=[
   ['3. Les mélodies : Piano roll','Dessine des notes à la souris. « Aimanter » évite les fausses notes en restant dans la gamme choisie, « Accords » pose 3 notes d’un coup. Le mode Sélection permet de copier, coller et déplacer.'],
   ['4. Le morceau : Playlist','Range tes patterns (Intro, Couplet, Refrain…) dans la grille pour construire le morceau, puis passe en mode SONG.'],
   ['5. Le son final : Mixage et export','Règle le volume, l’égaliseur, le sidechain et les effets de chaque piste, puis exporte ton morceau. Ctrl+Z annule n’importe quelle erreur.'],
+  ['6. Garder et ranger : Projets','« Enregistrer » (Ctrl+S) garde ton morceau. Dans « Projets », crée des projets pour ranger plusieurs morceaux ensemble, et « Enregistrer une copie » pour garder plusieurs versions.'],
 ];
-function tuto(i=0){if(i>=TUTO.length){closeDlg();try{localStorage.setItem('mstudio.tuto','1')}catch(e){}return}const[t,p]=TUTO[i];openDlg(`<div class="tuto"><div class="ph" style="margin:0"><span class="note">Tutoriel · ${i+1}/${TUTO.length}</span><button class="ib" data-tuto="${TUTO.length}" aria-label="Fermer">×</button></div><h3>${t}</h3><p>${p}</p><div class="dots">${TUTO.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="ph" style="margin:0">${i>0?`<button class="ib" data-tuto="${i-1}">Précédent</button>`:''}<button class="btn" data-tuto="${i+1}">${i===TUTO.length-1?'C’est parti':'Suivant'}</button></div></div>`)}
-$('#helpBtn').onclick=()=>tuto(0);
+function tuto(i=0){if(i>=TUTO.length){closeDlg();try{localStorage.setItem('mstudio.tuto','1')}catch(e){}return}const[t,p]=TUTO[i];openDlg(`<div class="tuto"><div class="ph" style="margin:0"><span class="note">Tutoriel · ${i+1}/${TUTO.length}</span><button class="ib" data-tuto="${TUTO.length}" aria-label="Fermer">×</button></div><h3>${t}</h3><p>${p}</p>${i===0?`<p class="note">Tu préfères une démonstration ? <button class="lnk" id="tutoVid">Regarder la vidéo (1 min 30)</button></p>`:''}<div class="dots">${TUTO.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div><div class="ph" style="margin:0">${i>0?`<button class="ib" data-tuto="${i-1}">Précédent</button>`:''}<button class="btn" data-tuto="${i+1}">${i===TUTO.length-1?'C’est parti':'Suivant'}</button></div></div>`)}
+const VIDEO_URL=IN_CLAUDE?'tuto.mp4':'/tuto.mp4';
+function video(){try{localStorage.setItem('mstudio.tuto','1')}catch(e){}openDlg(`<div class="ph"><h2>Melodies Studio en vidéo</h2><button class="ib" data-close aria-label="Fermer">×</button></div><video src="${VIDEO_URL}" controls autoplay playsinline preload="metadata" style="width:100%;border-radius:10px;background:#000;display:block"></video><p class="note" style="margin-top:8px">Tout le fonctionnement en 1 min 30 : rythme, sons, mélodie, playlist, mixage, projets et partage.</p>`);$('#dlgBody').classList.add('wide')}
+function help(){openDlg(`<div class="ph"><h2>Aide</h2><button class="ib" data-close aria-label="Fermer">×</button></div>
+  <div class="helpgrid"><button class="hcard" id="hVid"><b>▶ Vidéo explicative</b><span class="note">1 min 30 pour tout comprendre</span></button><button class="hcard" id="hTuto"><b>Tutoriel pas à pas</b><span class="note">7 étapes courtes</span></button></div>
+  <div class="sec2">Raccourcis utiles</div><div class="note" style="line-height:1.9">Espace : lecture / pause · Ctrl+Z : annuler · Ctrl+Maj+Z : rétablir · Ctrl+S : enregistrer · Ctrl+Maj+S : enregistrer une copie<br>F5 Playlist · F6 Channel rack · F7 Piano roll · F8 Sons · F9 Mixage<br>Piano roll : Ctrl+C / Ctrl+V / Ctrl+D, flèches pour déplacer, Maj+↑ ↓ pour changer d’octave</div>`);
+  $('#hVid').onclick=video;$('#hTuto').onclick=()=>tuto(0)}
+$('#helpBtn').onclick=help;
+document.addEventListener('click',e=>{if(e.target.id==='tutoVid')video()});
 
 /* ---------- plateforme : enregistrement, import, export ---------- */
 async function api(path,opts={}){const r=await fetch(path,{method:opts.method||'GET',headers:opts.body?{'Content-Type':'application/json'}:undefined,body:opts.body?JSON.stringify(opts.body):undefined,credentials:'same-origin',cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Le serveur ne répond pas.');return d}
 let col=null;
 async function claudeStore(){if(col)return col;try{const db=await claude.use('db'),u=await claude.use('user');const id=u&&await u.id();if(db&&id)col=db.collection('data/users/'+id)}catch(e){}return col}
+// Morceaux (projets du studio) rangés dans des « Projets » (dossiers).
 const Store=IN_CLAUDE?{
-  async list(){const c=await claudeStore();if(!c)throw new Error('Connecte-toi à Claude pour enregistrer tes projets.');const s=await c.get();return s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.kind==='project').map(x=>({id:x.id,name:x.name,at:x.at}))},
-  async load(id){const c=await claudeStore();const s=await c.doc(id).get();if(!s.exists)throw new Error('Projet introuvable');return JSON.parse(s.data().data)},
-  async save(p){const c=await claudeStore();if(!c)throw new Error('Connecte-toi à Claude pour enregistrer tes projets.');if(!p.id)p.id='p'+Date.now().toString(36);await c.doc(p.id).set({kind:'project',name:p.name||'Sans titre',at:Date.now(),data:JSON.stringify(p)});return p.id},
-  async remove(id){const c=await claudeStore();await c.doc(id).delete()},
+  async col(){const c=await claudeStore();if(!c)throw new Error('Connecte-toi à Claude pour enregistrer tes morceaux.');return c},
+  async all(){const c=await this.col();const s=await c.get();return s.docs.map(d=>({id:d.id,...d.data()}))},
+  async list(){return (await this.all()).filter(x=>x.kind==='project').map(x=>({id:x.id,name:x.name,at:x.at,folder:x.folder||null}))},
+  async folders(){return (await this.all()).filter(x=>x.kind==='folder').map(x=>({id:x.id,name:x.name})).sort((a,b)=>a.name.localeCompare(b.name,'fr'))},
+  async load(id){const c=await this.col();const s=await c.doc(id).get();if(!s.exists)throw new Error('Morceau introuvable');const d=s.data();const p=JSON.parse(d.data);p.folder=d.folder||null;return p},
+  async save(p){const c=await this.col();if(!p.id)p.id='p'+Date.now().toString(36)+uid();await c.doc(p.id).set({kind:'project',name:p.name||'Sans titre',at:Date.now(),folder:p.folder||null,data:JSON.stringify(p)});return p.id},
+  async remove(id){const c=await this.col();await c.doc(id).delete()},
+  async move(id,folder){const c=await this.col();const s=await c.doc(id).get();if(!s.exists)return;const d=s.data();const p=JSON.parse(d.data);p.folder=folder;await c.doc(id).set({...d,folder:folder||null,data:JSON.stringify(p)})},
+  async folderSave(id,name){const c=await this.col();const fid=id||('f'+Date.now().toString(36)+uid());await c.doc(fid).set({kind:'folder',name,at:Date.now()});return fid},
+  async folderRemove(id){const c=await this.col();for(const p of (await this.list()).filter(x=>x.folder===id))await this.move(p.id,null);await c.doc(id).delete()},
 }:{
   async list(){return (await api('/api/studio/projects')).projects},
-  async load(id){return (await api('/api/studio/projects?id='+encodeURIComponent(id))).project.data},
-  async save(p){const d=await api('/api/studio/projects',{method:'POST',body:{id:p.id,name:p.name||'Sans titre',data:p}});p.id=d.id;return d.id},
+  async folders(){return (await api('/api/studio/folders')).folders},
+  async load(id){const d=(await api('/api/studio/projects?id='+encodeURIComponent(id))).project.data;return d},
+  async save(p){const d=await api('/api/studio/projects',{method:'POST',body:{id:p.id,name:p.name||'Sans titre',folder:p.folder||null,data:p}});p.id=d.id;p.folder=d.folder;return d.id},
   async remove(id){await api('/api/studio/projects?id='+encodeURIComponent(id),{method:'DELETE'})},
+  async move(id,folder){await api('/api/studio/projects',{method:'PATCH',body:{id,folder}})},
+  async folderSave(id,name){return (await api('/api/studio/folders',{method:'POST',body:{id,name}})).id},
+  async folderRemove(id){await api('/api/studio/folders?id='+encodeURIComponent(id),{method:'DELETE'})},
 };
-$('#saveBtn').onclick=async()=>{try{await Store.save(P);changed();toast('Projet enregistré')}catch(e){toast(e.message||'Enregistrement impossible')}};
-$('#openBtn').onclick=async()=>{
-  openDlg(`<div class="ph"><h2>Mes projets</h2><button class="ib" data-close aria-label="Fermer">×</button></div><div id="plist" class="note">Chargement…</div><div class="ph" style="margin-top:14px"><button class="btn" id="newProj">Nouveau projet</button><button class="ib" id="demoProj">Projet de démonstration</button></div>`);
-  $('#newProj').onclick=()=>{P=blank();resetHist();curPat=P.patterns[0].id;selCh=P.channels[0].id;stop();closeDlg();afterLoad();changed();toast('Nouveau projet')};
+async function saveSong(copy=false){
+  try{
+    if(copy){P.id=null;if(!/\(copie( \d+)?\)$/.test(P.name))P.name=(P.name||'Sans titre').slice(0,52)+' (copie)';$('#projName').value=P.name}
+    await Store.save(P);changed();toast(copy?`Copie enregistrée : ${P.name}`:'Morceau enregistré');
+    if(!$('#dlg').hidden&&$('#plist'))renderSongs();
+  }catch(e){toast(e.message||'Enregistrement impossible')}
+}
+$('#saveBtn').onclick=()=>saveSong(false);
+const sameId=(a,b)=>String(a??'')===String(b??'');
+async function renderSongs(){
+  const el=$('#plist');if(!el)return;
+  try{
+    const[L,F]=await Promise.all([Store.list(),Store.folders()]);if(!$('#plist'))return;
+    L.sort((a,b)=>(b.at||0)-(a.at||0));
+    const fopts=sel=>`<option value="">Sans projet</option>`+F.map(f=>`<option value="${esc(f.id)}" ${sameId(f.id,sel)?'selected':''}>${esc(f.name)}</option>`).join('');
+    $('#curFolder').innerHTML=fopts(P.folder);const cb=$('.cur b');if(cb)cb.textContent=P.name||'Sans titre';
+    const row=x=>`<div class="prow"><b>${esc(x.name)}${sameId(x.id,P.id)?' <span class="note">· ouvert</span>':''}</b><span class="note hide-sm">${x.at?esc(new Date(x.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})):''}</span>
+      <select data-move="${esc(x.id)}" aria-label="Ranger ${esc(x.name)} dans un projet" style="max-width:140px">${fopts(x.folder)}</select>
+      <button class="ib" data-proj="${esc(x.id)}">Ouvrir</button><button class="lnk" data-pdel="${esc(x.id)}">Supprimer</button></div>`;
+    const group=(f,items)=>`<details class="fold" open><summary><b>${f?esc(f.name):'Sans projet'}</b><span class="note">${items.length} morceau${items.length>1?'x':''}</span>${f?`<span class="fa"><button class="lnk" data-fren="${esc(f.id)}">Renommer</button><button class="lnk" data-fdel="${esc(f.id)}">Supprimer le projet</button></span>`:''}</summary>${items.map(row).join('')||'<p class="note" style="margin:8px 0">Projet vide : range un morceau ici avec le menu à côté de son nom.</p>'}</details>`;
+    const loose=L.filter(x=>!F.some(f=>sameId(f.id,x.folder)));
+    el.innerHTML=F.map(f=>group(f,L.filter(x=>sameId(x.folder,f.id)))).join('')+(loose.length||!F.length?group(null,loose):'')||'';
+    if(!L.length&&!F.length)el.innerHTML='<p class="note">Aucun morceau enregistré pour l’instant. Clique sur « Enregistrer » pour garder celui-ci.</p>';
+    $$('[data-move]').forEach(s=>s.onchange=async()=>{const fid=s.value||null;try{await Store.move(s.dataset.move,fid);if(sameId(s.dataset.move,P.id)){P.folder=fid;changed()}toast('Morceau rangé');renderSongs()}catch(e){toast('Impossible de ranger ce morceau')}});
+    $$('[data-fren]').forEach(b=>b.onclick=e=>{e.preventDefault();const f=F.find(x=>sameId(x.id,b.dataset.fren));const sm=b.closest('summary');sm.innerHTML=`<form class="ph" style="margin:0;flex:1" data-fform><input class="txt" maxlength="40" value="${esc(f.name)}" style="flex:1" aria-label="Nouveau nom du projet"><button class="btn">OK</button></form>`;const fm=sm.querySelector('form');fm.querySelector('input').focus();fm.onsubmit=async ev=>{ev.preventDefault();const n=fm.querySelector('input').value.trim();if(n){await Store.folderSave(f.id,n).catch(()=>toast('Renommage impossible'))}renderSongs()}});
+    $$('[data-fdel]').forEach(b=>b.onclick=async e=>{e.preventDefault();if(!confirmOnce(b,'Confirmer (les morceaux sont gardés)'))return;await Store.folderRemove(b.dataset.fdel).catch(()=>{});if(sameId(P.folder,b.dataset.fdel)){P.folder=null;changed()}toast('Projet supprimé, ses morceaux sont dans « Sans projet »');renderSongs()});
+  }catch(e){if($('#plist'))el.textContent=e.message||'Liste indisponible pour l’instant.'}
+}
+$('#openBtn').onclick=()=>{
+  openDlg(`<div class="ph"><h2>Mes projets</h2><button class="ib" data-close aria-label="Fermer">×</button></div>
+    <div class="cur"><div class="note">Morceau ouvert</div><b>${esc(P.name||'Sans titre')}</b>
+      <div class="ph" style="margin:10px 0 0"><label class="lbl" for="curFolder">Projet</label><select id="curFolder" aria-label="Projet du morceau ouvert"><option value="">Sans projet</option></select>
+      <button class="btn" id="svNow">Enregistrer</button><button class="btn gh" id="svCopy" title="Garde l’original et crée une nouvelle version (Ctrl+Maj+S)">Enregistrer une copie</button></div></div>
+    <form class="ph" id="newFolder" style="margin:16px 0 6px"><input class="txt" id="nfName" maxlength="40" placeholder="Nom d’un nouveau projet (ex : Beats lo-fi)" style="flex:1" aria-label="Nom d’un nouveau projet"><button class="ib">+ Créer le projet</button></form>
+    <div id="plist" class="note">Chargement…</div>
+    <div class="ph" style="margin-top:14px"><button class="btn" id="newProj">Nouveau morceau</button><button class="ib" id="demoProj">Morceau de démonstration</button></div>`);
+  $('#curFolder').onchange=()=>{P.folder=$('#curFolder').value||null;changed();if(P.id)Store.move(P.id,P.folder).then(renderSongs).catch(()=>{})};
+  $('#svNow').onclick=()=>saveSong(false);$('#svCopy').onclick=()=>saveSong(true);
+  $('#newFolder').onsubmit=async e=>{e.preventDefault();const n=$('#nfName').value.trim();if(!n)return toast('Donne un nom au projet');try{await Store.folderSave(null,n);$('#nfName').value='';toast(`Projet « ${n} » créé`);renderSongs()}catch(x){toast(x.message||'Création impossible')}};
+  $('#newProj').onclick=()=>{const f=P.folder;P=blank();P.folder=f||null;resetHist();curPat=P.patterns[0].id;selCh=P.channels[0].id;stop();closeDlg();afterLoad();changed();toast('Nouveau morceau')};
   $('#demoProj').onclick=()=>{P=demo();resetHist();curPat=P.patterns[1].id;stop();closeDlg();afterLoad();changed()};
-  const el=$('#plist');
-  try{const L=(await Store.list()).sort((a,b)=>(b.at||0)-(a.at||0));if(!$('#plist'))return;
-    el.innerHTML=L.length?L.map(x=>`<div class="prow"><b>${esc(x.name)}</b><span class="note">${x.at?esc(new Date(x.at).toLocaleDateString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):''}</span><button class="ib" data-proj="${esc(x.id)}">Ouvrir</button><button class="lnk" data-pdel="${esc(x.id)}">Supprimer</button></div>`).join(''):'Aucun projet enregistré pour l’instant.'}
-  catch(e){if($('#plist'))el.textContent=e.message||'Liste indisponible pour l’instant.'}
+  renderSongs();
 };
-async function loadProject(id){try{const p=await Store.load(id);if(!valid(p))throw 0;P=upgrade(p);P.id=id;resetHist();stop();closeDlg();afterLoad();toast('Projet ouvert')}catch(e){toast('Ce projet n’a pas pu être ouvert')}}
-async function deleteProject(id){try{await Store.remove(id);if(P.id===id)P.id=null;$('#openBtn').click();toast('Projet supprimé')}catch(e){toast('Suppression impossible')}}
+async function loadProject(id){try{const p=await Store.load(id);if(!valid(p))throw 0;P=upgrade(p);P.id=id;resetHist();stop();closeDlg();afterLoad();toast('Morceau ouvert')}catch(e){toast('Ce morceau n’a pas pu être ouvert')}}
+async function deleteProject(id){try{await Store.remove(id);if(P.id===id)P.id=null;renderSongs();toast('Morceau supprimé')}catch(e){toast('Suppression impossible')}}
 function valid(p){return p&&Array.isArray(p.channels)&&Array.isArray(p.patterns)&&p.patterns.length&&p.song&&Array.isArray(p.song.clips)&&typeof p.bpm==='number'}
 
 // import de ses propres sons
@@ -924,7 +992,7 @@ async function listenTrack(id,btn){
   catch(e){P=saved;console.error(e);toast('Lecture impossible');btn.textContent='▶ Écouter'}
 }
 async function likeTrack(id){try{await api('/api/studio/likes',{method:'POST',body:{id:Number(id)}});renderCommunity()}catch(e){toast(e.message)}}
-async function remixTrack(id){try{const t=await trackData(id);P=upgrade(t.data);P.id=null;P.name=(t.title+' (remix)').slice(0,60);resetHist();stop();afterLoad();changed();setTab('rack');toast('Remix ouvert : enregistre-le pour le garder')}catch(e){toast('Ouverture impossible')}}
+async function remixTrack(id){try{const t=await trackData(id);P=upgrade(t.data);P.id=null;P.folder=null;P.name=(t.title+' (remix)').slice(0,60);resetHist();stop();afterLoad();changed();setTab('rack');toast('Remix ouvert : enregistre-le pour le garder')}catch(e){toast('Ouverture impossible')}}
 async function deleteTrack(id){try{await api('/api/studio/tracks?id='+encodeURIComponent(id),{method:'DELETE'});renderCommunity();toast('Son retiré')}catch(e){toast(e.message)}}
 
 /* ---------- compte (le même que sur Melodies) ---------- */

@@ -16,6 +16,15 @@ export function ensureStudio() {
           updated_at timestamptz not null default now()
         )`;
       await sql`create index if not exists studio_projects_user_idx on studio_projects(user_id, updated_at desc)`;
+      // Projets = dossiers pour classer plusieurs morceaux ensemble.
+      await sql`
+        create table if not exists studio_folders (
+          id serial primary key,
+          user_id int not null references users(id) on delete cascade,
+          name text not null,
+          created_at timestamptz not null default now()
+        )`;
+      await sql`alter table studio_projects add column if not exists folder_id int references studio_folders(id) on delete set null`;
       await sql`
         create table if not exists studio_samples (
           id serial primary key,
