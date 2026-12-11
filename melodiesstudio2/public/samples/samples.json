@@ -1,0 +1,655 @@
+[
+ {
+  "id": "kick-kick-punch",
+  "name": "Kick Punch",
+  "cat": "kick",
+  "file": "kick-kick-punch.wav",
+  "dur": 0.8
+ },
+ {
+  "id": "kick-kick-profond",
+  "name": "Kick Profond",
+  "cat": "kick",
+  "file": "kick-kick-profond.wav",
+  "dur": 1.0
+ },
+ {
+  "id": "kick-kick-trap",
+  "name": "Kick Trap",
+  "cat": "kick",
+  "file": "kick-kick-trap.wav",
+  "dur": 0.9
+ },
+ {
+  "id": "kick-kick-house",
+  "name": "Kick House",
+  "cat": "kick",
+  "file": "kick-kick-house.wav",
+  "dur": 0.8
+ },
+ {
+  "id": "kick-kick-boom-bap",
+  "name": "Kick Boom Bap",
+  "cat": "kick",
+  "file": "kick-kick-boom-bap.wav",
+  "dur": 0.8
+ },
+ {
+  "id": "kick-kick-lo-fi",
+  "name": "Kick Lo-fi",
+  "cat": "kick",
+  "file": "kick-kick-lo-fi.wav",
+  "dur": 0.8
+ },
+ {
+  "id": "kick-kick-sature",
+  "name": "Kick Saturé",
+  "cat": "kick",
+  "file": "kick-kick-sature.wav",
+  "dur": 0.8
+ },
+ {
+  "id": "kick-kick-sec",
+  "name": "Kick Sec",
+  "cat": "kick",
+  "file": "kick-kick-sec.wav",
+  "dur": 0.4
+ },
+ {
+  "id": "kick-kick-rond",
+  "name": "Kick Rond",
+  "cat": "kick",
+  "file": "kick-kick-rond.wav",
+  "dur": 0.9
+ },
+ {
+  "id": "kick-kick-techno",
+  "name": "Kick Techno",
+  "cat": "kick",
+  "file": "kick-kick-techno.wav",
+  "dur": 0.8
+ },
+ {
+  "id": "kick-kick-click",
+  "name": "Kick Click",
+  "cat": "kick",
+  "file": "kick-kick-click.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "kick-kick-sub",
+  "name": "Kick Sub",
+  "cat": "kick",
+  "file": "kick-kick-sub.wav",
+  "dur": 1.2
+ },
+ {
+  "id": "808-808-long",
+  "name": "808 Long",
+  "cat": "808",
+  "file": "808-808-long.wav",
+  "dur": 2.2,
+  "root": 36
+ },
+ {
+  "id": "808-808-court",
+  "name": "808 Court",
+  "cat": "808",
+  "file": "808-808-court.wav",
+  "dur": 1.0,
+  "root": 36
+ },
+ {
+  "id": "808-808-sature",
+  "name": "808 Saturé",
+  "cat": "808",
+  "file": "808-808-sature.wav",
+  "dur": 2.2,
+  "root": 36
+ },
+ {
+  "id": "808-808-doux",
+  "name": "808 Doux",
+  "cat": "808",
+  "file": "808-808-doux.wav",
+  "dur": 2.2,
+  "root": 36
+ },
+ {
+  "id": "808-808-punch",
+  "name": "808 Punch",
+  "cat": "808",
+  "file": "808-808-punch.wav",
+  "dur": 2.2,
+  "root": 36
+ },
+ {
+  "id": "808-808-distordu",
+  "name": "808 Distordu",
+  "cat": "808",
+  "file": "808-808-distordu.wav",
+  "dur": 2.2,
+  "root": 36
+ },
+ {
+  "id": "snare-snare-trap",
+  "name": "Snare Trap",
+  "cat": "snare",
+  "file": "snare-snare-trap.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "snare-snare-boom-bap",
+  "name": "Snare Boom Bap",
+  "cat": "snare",
+  "file": "snare-snare-boom-bap.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "snare-snare-lo-fi",
+  "name": "Snare Lo-fi",
+  "cat": "snare",
+  "file": "snare-snare-lo-fi.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "snare-snare-house",
+  "name": "Snare House",
+  "cat": "snare",
+  "file": "snare-snare-house.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "snare-snare-claquante",
+  "name": "Snare Claquante",
+  "cat": "snare",
+  "file": "snare-snare-claquante.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "snare-snare-rimshot",
+  "name": "Snare Rimshot",
+  "cat": "snare",
+  "file": "snare-snare-rimshot.wav",
+  "dur": 0.375
+ },
+ {
+  "id": "snare-snare-grave",
+  "name": "Snare Grave",
+  "cat": "snare",
+  "file": "snare-snare-grave.wav",
+  "dur": 0.5
+ },
+ {
+  "id": "snare-snare-brosse",
+  "name": "Snare Brosse",
+  "cat": "snare",
+  "file": "snare-snare-brosse.wav",
+  "dur": 0.45
+ },
+ {
+  "id": "snare-snare-electro",
+  "name": "Snare Électro",
+  "cat": "snare",
+  "file": "snare-snare-electro.wav",
+  "dur": 0.3
+ },
+ {
+  "id": "snare-snare-reverb",
+  "name": "Snare Réverb",
+  "cat": "snare",
+  "file": "snare-snare-reverb.wav",
+  "dur": 0.984
+ },
+ {
+  "id": "clap-clap-classique",
+  "name": "Clap Classique",
+  "cat": "clap",
+  "file": "clap-clap-classique.wav",
+  "dur": 0.222
+ },
+ {
+  "id": "clap-clap-serre",
+  "name": "Clap Serré",
+  "cat": "clap",
+  "file": "clap-clap-serre.wav",
+  "dur": 0.156
+ },
+ {
+  "id": "clap-clap-large",
+  "name": "Clap Large",
+  "cat": "clap",
+  "file": "clap-clap-large.wav",
+  "dur": 0.322
+ },
+ {
+  "id": "clap-clap-trap",
+  "name": "Clap Trap",
+  "cat": "clap",
+  "file": "clap-clap-trap.wav",
+  "dur": 0.878
+ },
+ {
+  "id": "clap-clap-lo-fi",
+  "name": "Clap Lo-fi",
+  "cat": "clap",
+  "file": "clap-clap-lo-fi.wav",
+  "dur": 0.223
+ },
+ {
+  "id": "clap-clap-reverb",
+  "name": "Clap Réverb",
+  "cat": "clap",
+  "file": "clap-clap-reverb.wav",
+  "dur": 0.882
+ },
+ {
+  "id": "clap-snap-doigts",
+  "name": "Snap Doigts",
+  "cat": "clap",
+  "file": "clap-snap-doigts.wav",
+  "dur": 0.12
+ },
+ {
+  "id": "clap-clap-stade",
+  "name": "Clap Stade",
+  "cat": "clap",
+  "file": "clap-clap-stade.wav",
+  "dur": 1.037
+ },
+ {
+  "id": "hat-hat-ferme-net",
+  "name": "Hat Fermé Net",
+  "cat": "hat",
+  "file": "hat-hat-ferme-net.wav",
+  "dur": 0.127
+ },
+ {
+  "id": "hat-hat-ferme-doux",
+  "name": "Hat Fermé Doux",
+  "cat": "hat",
+  "file": "hat-hat-ferme-doux.wav",
+  "dur": 0.17
+ },
+ {
+  "id": "hat-hat-trap",
+  "name": "Hat Trap",
+  "cat": "hat",
+  "file": "hat-hat-trap.wav",
+  "dur": 0.101
+ },
+ {
+  "id": "hat-hat-house",
+  "name": "Hat House",
+  "cat": "hat",
+  "file": "hat-hat-house.wav",
+  "dur": 0.199
+ },
+ {
+  "id": "hat-hat-boom-bap",
+  "name": "Hat Boom Bap",
+  "cat": "hat",
+  "file": "hat-hat-boom-bap.wav",
+  "dur": 0.2
+ },
+ {
+  "id": "hat-hat-lo-fi",
+  "name": "Hat Lo-fi",
+  "cat": "hat",
+  "file": "hat-hat-lo-fi.wav",
+  "dur": 0.128
+ },
+ {
+  "id": "hat-hat-metallique",
+  "name": "Hat Métallique",
+  "cat": "hat",
+  "file": "hat-hat-metallique.wav",
+  "dur": 0.151
+ },
+ {
+  "id": "hat-hat-court",
+  "name": "Hat Court",
+  "cat": "hat",
+  "file": "hat-hat-court.wav",
+  "dur": 0.065
+ },
+ {
+  "id": "hat-hat-pedale",
+  "name": "Hat Pédale",
+  "cat": "hat",
+  "file": "hat-hat-pedale.wav",
+  "dur": 0.26
+ },
+ {
+  "id": "hat-hat-electro",
+  "name": "Hat Électro",
+  "cat": "hat",
+  "file": "hat-hat-electro.wav",
+  "dur": 0.139
+ },
+ {
+  "id": "ohat-open-hat-classique",
+  "name": "Open Hat Classique",
+  "cat": "ohat",
+  "file": "ohat-open-hat-classique.wav",
+  "dur": 0.74
+ },
+ {
+  "id": "ohat-open-hat-long",
+  "name": "Open Hat Long",
+  "cat": "ohat",
+  "file": "ohat-open-hat-long.wav",
+  "dur": 1.52
+ },
+ {
+  "id": "ohat-open-hat-trap",
+  "name": "Open Hat Trap",
+  "cat": "ohat",
+  "file": "ohat-open-hat-trap.wav",
+  "dur": 0.979
+ },
+ {
+  "id": "ohat-open-hat-house",
+  "name": "Open Hat House",
+  "cat": "ohat",
+  "file": "ohat-open-hat-house.wav",
+  "dur": 1.1
+ },
+ {
+  "id": "ohat-open-hat-lo-fi",
+  "name": "Open Hat Lo-fi",
+  "cat": "ohat",
+  "file": "ohat-open-hat-lo-fi.wav",
+  "dur": 0.623
+ },
+ {
+  "id": "ohat-open-hat-brillant",
+  "name": "Open Hat Brillant",
+  "cat": "ohat",
+  "file": "ohat-open-hat-brillant.wav",
+  "dur": 1.22
+ },
+ {
+  "id": "shaker-shaker-1",
+  "name": "Shaker 1",
+  "cat": "shaker",
+  "file": "shaker-shaker-1.wav",
+  "dur": 0.12
+ },
+ {
+  "id": "shaker-shaker-2",
+  "name": "Shaker 2",
+  "cat": "shaker",
+  "file": "shaker-shaker-2.wav",
+  "dur": 0.16
+ },
+ {
+  "id": "shaker-shaker-rapide",
+  "name": "Shaker Rapide",
+  "cat": "shaker",
+  "file": "shaker-shaker-rapide.wav",
+  "dur": 0.07
+ },
+ {
+  "id": "shaker-tambourin",
+  "name": "Tambourin",
+  "cat": "shaker",
+  "file": "shaker-tambourin.wav",
+  "dur": 0.3
+ },
+ {
+  "id": "cymbale-crash",
+  "name": "Crash",
+  "cat": "cymbale",
+  "file": "cymbale-crash.wav",
+  "dur": 2.0
+ },
+ {
+  "id": "cymbale-crash-sombre",
+  "name": "Crash Sombre",
+  "cat": "cymbale",
+  "file": "cymbale-crash-sombre.wav",
+  "dur": 2.0
+ },
+ {
+  "id": "cymbale-ride",
+  "name": "Ride",
+  "cat": "cymbale",
+  "file": "cymbale-ride.wav",
+  "dur": 1.5
+ },
+ {
+  "id": "cymbale-splash",
+  "name": "Splash",
+  "cat": "cymbale",
+  "file": "cymbale-splash.wav",
+  "dur": 0.9
+ },
+ {
+  "id": "tom-tom-aigu",
+  "name": "Tom Aigu",
+  "cat": "tom",
+  "file": "tom-tom-aigu.wav",
+  "dur": 0.6
+ },
+ {
+  "id": "tom-tom-medium",
+  "name": "Tom Médium",
+  "cat": "tom",
+  "file": "tom-tom-medium.wav",
+  "dur": 0.6
+ },
+ {
+  "id": "tom-tom-grave",
+  "name": "Tom Grave",
+  "cat": "tom",
+  "file": "tom-tom-grave.wav",
+  "dur": 0.6
+ },
+ {
+  "id": "tom-tom-basse",
+  "name": "Tom Basse",
+  "cat": "tom",
+  "file": "tom-tom-basse.wav",
+  "dur": 0.6
+ },
+ {
+  "id": "perc-conga-aigue",
+  "name": "Conga Aiguë",
+  "cat": "perc",
+  "file": "perc-conga-aigue.wav",
+  "dur": 0.3
+ },
+ {
+  "id": "perc-conga-grave",
+  "name": "Conga Grave",
+  "cat": "perc",
+  "file": "perc-conga-grave.wav",
+  "dur": 0.35
+ },
+ {
+  "id": "perc-bongo",
+  "name": "Bongo",
+  "cat": "perc",
+  "file": "perc-bongo.wav",
+  "dur": 0.2
+ },
+ {
+  "id": "perc-cowbell",
+  "name": "Cowbell",
+  "cat": "perc",
+  "file": "perc-cowbell.wav",
+  "dur": 0.4
+ },
+ {
+  "id": "perc-clave",
+  "name": "Clave",
+  "cat": "perc",
+  "file": "perc-clave.wav",
+  "dur": 0.12
+ },
+ {
+  "id": "perc-wood-block",
+  "name": "Wood Block",
+  "cat": "perc",
+  "file": "perc-wood-block.wav",
+  "dur": 0.12
+ },
+ {
+  "id": "perc-rim",
+  "name": "Rim",
+  "cat": "perc",
+  "file": "perc-rim.wav",
+  "dur": 0.05
+ },
+ {
+  "id": "perc-triangle",
+  "name": "Triangle",
+  "cat": "perc",
+  "file": "perc-triangle.wav",
+  "dur": 1.2
+ },
+ {
+  "id": "perc-perc-metal",
+  "name": "Perc Métal",
+  "cat": "perc",
+  "file": "perc-perc-metal.wav",
+  "dur": 0.35
+ },
+ {
+  "id": "fx-riser",
+  "name": "Riser",
+  "cat": "fx",
+  "file": "fx-riser.wav",
+  "dur": 2.5
+ },
+ {
+  "id": "fx-downlifter",
+  "name": "Downlifter",
+  "cat": "fx",
+  "file": "fx-downlifter.wav",
+  "dur": 2.5
+ },
+ {
+  "id": "fx-impact",
+  "name": "Impact",
+  "cat": "fx",
+  "file": "fx-impact.wav",
+  "dur": 2.0
+ },
+ {
+  "id": "fx-cymbale-inversee",
+  "name": "Cymbale Inversée",
+  "cat": "fx",
+  "file": "fx-cymbale-inversee.wav",
+  "dur": 1.6
+ },
+ {
+  "id": "fx-noise-sweep",
+  "name": "Noise Sweep",
+  "cat": "fx",
+  "file": "fx-noise-sweep.wav",
+  "dur": 1.978
+ },
+ {
+  "id": "fx-laser",
+  "name": "Laser",
+  "cat": "fx",
+  "file": "fx-laser.wav",
+  "dur": 0.4
+ },
+ {
+  "id": "fx-vinyle-craquement",
+  "name": "Vinyle Craquement",
+  "cat": "fx",
+  "file": "fx-vinyle-craquement.wav",
+  "dur": 2.5
+ },
+ {
+  "id": "fx-sub-drop",
+  "name": "Sub Drop",
+  "cat": "fx",
+  "file": "fx-sub-drop.wav",
+  "dur": 2.0
+ },
+ {
+  "id": "melodique-piano-fm",
+  "name": "Piano FM",
+  "cat": "melodique",
+  "file": "melodique-piano-fm.wav",
+  "dur": 2.0,
+  "root": 60
+ },
+ {
+  "id": "melodique-piano-electrique",
+  "name": "Piano Électrique",
+  "cat": "melodique",
+  "file": "melodique-piano-electrique.wav",
+  "dur": 2.0,
+  "root": 60
+ },
+ {
+  "id": "melodique-cloche",
+  "name": "Cloche",
+  "cat": "melodique",
+  "file": "melodique-cloche.wav",
+  "dur": 2.5,
+  "root": 72
+ },
+ {
+  "id": "melodique-marimba",
+  "name": "Marimba",
+  "cat": "melodique",
+  "file": "melodique-marimba.wav",
+  "dur": 0.9,
+  "root": 60
+ },
+ {
+  "id": "melodique-pluck",
+  "name": "Pluck",
+  "cat": "melodique",
+  "file": "melodique-pluck.wav",
+  "dur": 0.999,
+  "root": 60
+ },
+ {
+  "id": "melodique-accord-mineur",
+  "name": "Accord Mineur",
+  "cat": "melodique",
+  "file": "melodique-accord-mineur.wav",
+  "dur": 1.4,
+  "root": 60
+ },
+ {
+  "id": "melodique-accord-majeur",
+  "name": "Accord Majeur",
+  "cat": "melodique",
+  "file": "melodique-accord-majeur.wav",
+  "dur": 1.4,
+  "root": 60
+ },
+ {
+  "id": "melodique-accord-lo-fi",
+  "name": "Accord Lo-fi",
+  "cat": "melodique",
+  "file": "melodique-accord-lo-fi.wav",
+  "dur": 1.4,
+  "root": 60
+ },
+ {
+  "id": "melodique-stab-cuivres",
+  "name": "Stab Cuivres",
+  "cat": "melodique",
+  "file": "melodique-stab-cuivres.wav",
+  "dur": 0.7,
+  "root": 60
+ },
+ {
+  "id": "melodique-flute-douce",
+  "name": "Flûte Douce",
+  "cat": "melodique",
+  "file": "melodique-flute-douce.wav",
+  "dur": 1.4,
+  "root": 60
+ }
+]
