@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Melodies day</title>
+<meta name="description" content="Le défi musical du jour entre amis : 3 niveaux de 5 extraits, 10 secondes pour trouver le titre.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#121316">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Melodies day">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un jeu du matin entre amis, vif et chaleureux
+   IDEA: un blind test quotidien — trois niveaux de cinq extraits, un chrono de dix secondes
+   PICTURE: le chrono circulaire qui se vide pendant que l'égaliseur danse
+   COLOUR+TYPE: noir graphite, soleil orangé (jour), lilas (famille Melodies), menthe (trouvé), corail (raté) ; Syne + DM Sans + DM Mono
+   LAYOUT: en-tête avec série et points, trois cartes de niveau, classement dessous ; écran de jeu plein cadre */
+:root{color-scheme:dark;--bg:#0d0e10;--pn:#17181c;--pn2:#202227;--pn3:#2a2d33;--ln:#30333a;--ink:#f1ede4;--mu:#9a958d;--sun:#ffb35c;--li:#b9a6ff;--mi:#7fd8c3;--rd:#ff7a66;--yl:#f3d36b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.btn{height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--sun);color:#2a1400;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn.gh{background:transparent;border:1px solid var(--ln);color:var(--ink)}
+.btn.iv{background:var(--ink);color:var(--bg)}
+.ib{height:36px;min-width:36px;padding:0 12px;border-radius:10px;border:1px solid var(--ln);background:var(--pn2);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.ib:hover:not(:disabled){background:var(--pn3)}
+.lnk{background:none;border:0;color:var(--mu);text-decoration:underline;padding:0}
+.txt{height:44px;border-radius:10px;border:1px solid var(--ln);background:#0f1012;padding:0 12px;width:100%}
+.note{color:var(--mu);font-size:13px}
+h1,h2,h3{font-family:Syne,sans-serif;margin:0}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#0d0e10;padding:9px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;z-index:80;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+</style></head><body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:rgba(18,19,22,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+.bar{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font:800 20px Syne,sans-serif;letter-spacing:-.01em;margin-right:auto;color:var(--ink);text-decoration:none}
+.logo span{color:var(--sun)}
+.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:var(--pn);border:1px solid var(--ln);font-weight:700;white-space:nowrap}
+.chip small{font-weight:500;color:var(--mu)}
+.chip svg{flex:none}
+main{max-width:1040px;margin:0 auto;padding:18px 16px calc(40px + env(safe-area-inset-bottom))}
+@media(max-width:640px){.hide-sm{display:none!important}.bar{gap:6px;padding:8px 10px}.logo{font-size:16px;gap:6px}.logo svg{width:24px;height:24px}.chip,.ib{padding:0 9px;height:34px;min-width:34px}#score small{display:none}#meBtn{max-width:84px;overflow:hidden;text-overflow:ellipsis;display:block;line-height:32px}}
+</style>
+<header><div class="bar">
+  <a class="logo" href="/" aria-label="Melodies day, accueil"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><g stroke="#ffb35c" stroke-width="4" stroke-linecap="round"><path d="M32 3v7M32 54v7M3 32h7M54 32h7M11.5 11.5l5 5M47.5 47.5l5 5M11.5 52.5l5-5M47.5 16.5l5-5"/></g><circle cx="32" cy="32" r="16" fill="#101012" stroke="#ffb35c" stroke-width="3.5"/><circle cx="32" cy="32" r="5" fill="#0b0b0d" stroke="#ffb35c" stroke-width="3"/></svg>melodies <span>day</span></a>
+  <span class="chip" id="streak" title="Jours de suite où tu as joué" hidden><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path d="M7 0c1 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3C6 6 5 3 7 0z" fill="#ffb35c"/></svg><span></span></span>
+  <span class="chip" id="score" hidden><span></span><small>pts</small></span>
+  <button class="ib" id="installBtn" hidden>Installer l’appli</button>
+  <button class="ib" id="helpBtn" aria-label="Règles du jeu" title="Règles du jeu">?</button>
+  <button class="ib" id="meBtn" hidden></button>
+</div></header>
+
+<style>
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:6px 0 18px}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.02;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero p{margin:8px 0 0;color:#cfcac0;max-width:560px}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.levels{grid-template-columns:1fr}}
+.lv{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:18px;display:grid;gap:12px;position:relative;overflow:hidden}
+.lv::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.lv .top{display:flex;align-items:baseline;gap:10px}
+.lv .n{font:500 12px "DM Mono",monospace;color:var(--c);letter-spacing:.06em}
+.lv h2{font-size:24px}
+.lv .pts{margin-left:auto;font:700 15px "DM Mono",monospace}
+.dots{display:flex;gap:8px}
+.dot{flex:1;height:10px;border-radius:5px;background:var(--pn3)}
+.dot.ok{background:var(--mi)}.dot.half{background:var(--yl)}.dot.ko{background:var(--rd)}
+.lv .btn{justify-self:start}
+.section{margin-top:28px}
+.section h3{font-size:20px;margin-bottom:10px}
+.seg{display:inline-flex;gap:2px;background:var(--pn);border:1px solid var(--ln);border-radius:999px;padding:3px}
+.seg button{height:32px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mu);font-weight:700;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rank{background:var(--pn);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.rrow{display:grid;grid-template-columns:44px 1fr auto auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid var(--ln)}
+.rrow:first-child{border-top:0}
+.rrow.me{background:rgba(255,179,92,.08)}
+.rrow .r{font:500 15px "DM Mono",monospace;color:var(--mu)}
+.rrow .r.p1{color:var(--sun)}
+.rrow b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rrow .f{color:var(--mu);font-size:13px}
+.rrow .s{font:700 16px "DM Mono",monospace}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.rc{display:flex;gap:10px;align-items:center;background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:8px}
+.rc img{width:48px;height:48px;border-radius:8px;object-fit:cover;flex:none;background:var(--pn3)}
+.rc div{display:grid;line-height:1.3}.rc b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc span{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc i{margin-left:auto;font:700 13px "DM Mono",monospace;font-style:normal;flex:none}
+.rc.ok i{color:var(--mi)}.rc.half i{color:var(--yl)}.rc.ko i{color:var(--rd)}
+</style>
+<main id="home" hidden>
+  <div class="hero">
+    <div><h1>Le défi <em>du jour</em></h1><p id="heroTxt">Trois niveaux de cinq extraits de 5 secondes. Tu as 10 secondes pour taper le titre. Mêmes extraits pour tout le monde : à toi de battre tes amis.</p></div>
+    <button class="btn gh" id="shareBtn" hidden>Partager mon résultat</button>
+  </div>
+  <div class="levels" id="levels"></div>
+  <div class="section">
+    <div class="tools"><h3 style="margin:0 auto 0 0">Classement</h3>
+      <div class="seg" id="rPeriod"><button data-p="day" aria-pressed="true">Aujourd’hui</button><button data-p="week" aria-pressed="false">Semaine</button><button data-p="all" aria-pressed="false">Depuis le début</button></div>
+      <div class="seg" id="rScope"><button data-s="friends" aria-pressed="true">Amis</button><button data-s="all" aria-pressed="false">Tous</button></div>
+    </div>
+    <div class="rank" id="rank"><p class="note" style="padding:14px 16px;margin:0">Chargement…</p></div>
+    <p class="note" style="margin-top:8px">Tes amis sont les mêmes que sur Melodies. <button class="lnk" id="addFriend">Ajouter un ami</button></p>
+  </div>
+  <div class="section" id="recapSec" hidden>
+    <h3>Les réponses du jour</h3>
+    <div class="recap" id="recap"></div>
+  </div>
+</main>
+
+<style>
+#play{position:fixed;inset:0;z-index:40;background:radial-gradient(circle at 50% 0%,#2a1c0e,#0d0e10 60%);display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.ptop{display:flex;align-items:center;gap:10px;padding:12px 16px;max-width:760px;width:100%;margin:0 auto}
+.ptop h2{font-size:18px;margin-right:auto}
+.pdots{display:flex;gap:6px}.pdots i{width:28px;height:8px;border-radius:4px;background:var(--pn3)}
+.pdots i.cur{background:var(--sun)}.pdots i.ok{background:var(--mi)}.pdots i.half{background:var(--yl)}.pdots i.ko{background:var(--rd)}
+.pbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:16px;max-width:620px;width:100%;margin:0 auto;text-align:center}
+.ring{position:relative;width:min(240px,58vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .bg{fill:none;stroke:var(--pn3);stroke-width:10}
+.ring .fg{fill:none;stroke:var(--sun);stroke-width:10;stroke-linecap:round;transition:stroke .2s}
+.ring .mid{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:6px}
+.ring .sec{font:500 clamp(48px,14vw,72px)/1 "DM Mono",monospace}
+.ring .lbl{font-size:13px;color:var(--mu)}
+.eq{display:flex;gap:5px;align-items:flex-end;height:34px}
+.eq i{width:6px;border-radius:3px;background:var(--sun);height:6px}
+.eq.on i{animation:eq .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:-.2s}.eq i:nth-child(3){animation-delay:-.35s}.eq i:nth-child(4){animation-delay:-.1s}.eq i:nth-child(5){animation-delay:-.27s}.eq i:nth-child(6){animation-delay:-.4s}.eq i:nth-child(7){animation-delay:-.15s}
+@keyframes eq{from{height:6px}to{height:34px}}
+.ans{display:flex;gap:8px;width:100%}
+.ans .txt{height:54px;font-size:18px;border-radius:14px;text-align:center}
+.ans .btn{height:54px;border-radius:14px}
+.res{display:grid;justify-items:center;gap:10px;width:100%}
+.res img{width:min(220px,50vw);aspect-ratio:1;border-radius:16px;object-fit:cover;box-shadow:0 20px 60px rgba(0,0,0,.5);background:var(--pn3)}
+.res .verdict{font:800 26px Syne,sans-serif}
+.res .verdict.ok{color:var(--mi)}.res .verdict.half{color:var(--yl)}.res .verdict.ko{color:var(--rd)}
+.res .tt{font:700 20px Syne,sans-serif;line-height:1.2}
+.res .ar{color:#cfcac0}
+.res .gain{font:700 18px "DM Mono",monospace;color:var(--sun)}
+.vol{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:13px}
+.vol input{accent-color:var(--sun);width:110px}
+</style>
+<section id="play" hidden aria-live="polite">
+  <div class="ptop"><button class="ib" id="quit" aria-label="Retour à l’accueil">←</button><h2 id="pTitle"></h2><div class="pdots" id="pDots"></div></div>
+  <div class="pbody" id="pBody"></div>
+  <div class="ptop" style="justify-content:center"><label class="vol">Volume<input type="range" id="vol" min="0" max="1" step=".05" value=".9" aria-label="Volume"></label></div>
+</section>
+
+<style>
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.66);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60}
+.dlg .panel{width:min(520px,100%);max-height:88vh;overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.ph h2{font-size:22px;margin-right:auto}
+.pfield{display:grid;gap:6px;margin:10px 0}
+.lbl{font-size:12px;color:var(--mu)}
+.seg2{display:flex;gap:4px;background:var(--pn2);border-radius:999px;padding:4px;margin:16px 0}
+.seg2 button{flex:1;height:36px;border:0;border-radius:999px;background:none;color:var(--mu);font-weight:700}
+.seg2 button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.err{color:var(--rd);font-size:13px;min-height:18px;margin:6px 0}
+.prow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln)}
+.prow b{flex:1}
+.sec2{font:700 15px Syne,sans-serif;margin:18px 0 8px}
+table.pts{width:100%;border-collapse:collapse;font-size:14px}
+table.pts td,table.pts th{padding:7px 6px;border-bottom:1px solid var(--ln);text-align:left}
+table.pts th{color:var(--mu);font-weight:500;font-size:12px}
+</style>
+<div class="dlg" id="dlg" hidden><div class="panel" id="dlgBody" role="dialog" aria-modal="true"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?u:'';
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)};
+async function api(path,opts={}){const r=await fetch(path,{method:opts.method||'GET',headers:opts.body?{'Content-Type':'application/json'}:undefined,body:opts.body?JSON.stringify(opts.body):undefined,credentials:'same-origin',cache:'no-store'});const d=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(d.error||'Le serveur ne répond pas.');e.status=r.status;throw e}return d}
+const COL=['var(--sun)','var(--li)','var(--mi)'];
+let ME=null,CONTACT='',S=null;
+
+/* ---------- dialogues ---------- */
+function openDlg(html,lock=false){$('#dlgBody').innerHTML=html;$('#dlg').hidden=false;$('#dlg').classList.toggle('lock',lock)}
+function closeDlg(){if($('#dlg').classList.contains('lock'))return;$('#dlg').hidden=true}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg'||e.target.closest('[data-close]'))closeDlg()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDlg()});
+function confirmOnce(btn,label){if(btn.dataset.armed)return true;btn.dataset.armed=1;const old=btn.textContent;btn.textContent=label;setTimeout(()=>{if(btn.isConnected){delete btn.dataset.armed;btn.textContent=old}},3000);return false}
+
+/* ---------- compte (le même que sur Melodies) ---------- */
+function authScreen(mode){
+  const su=mode==='signup';
+  openDlg(`<h2 style="font-size:28px">melodies <span style="color:var(--sun)">day</span></h2>
+    <p class="note">Un seul compte pour Melodies, Melodies Studio et Melodies day : si tu as déjà un compte Melodies, connecte-toi avec.</p>
+    <div class="seg2"><button data-am="login" aria-pressed="${!su}">Se connecter</button><button data-am="signup" aria-pressed="${su}">Créer un compte</button></div>
+    <form id="authF"><div class="pfield"><label class="lbl" for="ap">Pseudo</label><input class="txt" id="ap" autocomplete="username" maxlength="20" required></div>
+    <div class="pfield"><label class="lbl" for="aw">Mot de passe${su?' (8 caractères minimum)':''}</label><input class="txt" id="aw" type="password" autocomplete="${su?'new-password':'current-password'}" required></div>
+    <div class="err" id="aerr" role="alert"></div>
+    <button class="btn" style="width:100%">${su?'Créer mon compte':'Se connecter'}</button></form>
+    ${su?'<p class="note" style="margin-top:12px">Ton compte servira aussi sur Melodies et Melodies Studio. Une seule demande d’accès suffit pour tous les sites.</p>':''}`,true);
+  $$('[data-am]').forEach(b=>b.onclick=()=>authScreen(b.dataset.am));
+  $('#ap').focus();
+  $('#authF').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';const btn=e.target.querySelector('button');btn.disabled=true;
+    try{await api(su?'/api/auth/signup':'/api/auth/login',{method:'POST',body:{pseudo:$('#ap').value,password:$('#aw').value}});location.reload()}
+    catch(x){$('#aerr').textContent=x.message;btn.disabled=false}};
+}
+function pendingScreen(){
+  openDlg(`<h2>Demande envoyée</h2>
+    <p class="note">Bonjour ${esc(ME.pseudo)} ! Ta demande d’accès doit être acceptée avant que tu puisses jouer. Une fois acceptée, tu auras aussi accès à Melodies et Melodies Studio : pas besoin de refaire de demande.</p>
+    ${CONTACT?`<p class="note">Pour accélérer, écris à <b>${esc(CONTACT)}</b>.</p>`:''}
+    <div class="ph" style="margin-top:14px"><button class="btn" onclick="location.reload()">Vérifier à nouveau</button><button class="ib" id="lo">Se déconnecter</button></div>`,true);
+  $('#lo').onclick=logout;
+}
+async function logout(){try{await api('/api/auth/logout',{method:'POST'})}catch(e){}location.reload()}
+function meMenu(focusFriend=false){
+  openDlg(`<div class="ph"><h2>${esc(ME.pseudo)}</h2><button class="ib" data-close aria-label="Fermer">×</button></div>
+    <p class="note">Ton compte est le même sur Melodies, Melodies Studio et Melodies day.</p>
+    <div class="sec2">Mes amis</div><div id="frl" class="note">Chargement…</div>
+    <form id="frf" class="ph" style="margin-top:10px"><input class="txt" id="frp" placeholder="Pseudo d’un ami" maxlength="20" style="flex:1;height:42px" aria-label="Pseudo d’un ami"><button class="btn">Ajouter</button></form>
+    ${ME.admin?'<div class="sec2">Demandes d’accès</div><div id="adl" class="note">Chargement…</div>':''}
+    <div class="ph" style="margin-top:18px"><button class="ib" id="lo2">Se déconnecter</button></div>`);
+  $('#lo2').onclick=logout;if(focusFriend)$('#frp').focus();
+  const loadFr=async()=>{try{const d=await api('/api/friends');$('#frl').innerHTML=d.friends.length?d.friends.map(f=>`<div class="prow"><b>${esc(f.pseudo)}</b><button class="lnk" data-unf="${esc(f.key)}">Retirer</button></div>`).join(''):'Pas encore d’amis : ajoute-les par leur pseudo.';
+    $$('[data-unf]').forEach(b=>b.onclick=async()=>{await api('/api/friends?key='+encodeURIComponent(b.dataset.unf),{method:'DELETE'}).catch(()=>{});loadFr();loadRank()})}catch(e){$('#frl').textContent=e.message}};
+  loadFr();
+  $('#frf').onsubmit=async e=>{e.preventDefault();try{await api('/api/friends',{method:'POST',body:{pseudo:$('#frp').value}});$('#frp').value='';toast('Ami ajouté');loadFr();loadRank()}catch(x){toast(x.message)}};
+  if(ME.admin){const loadAd=async()=>{try{const d=await api('/api/admin');const L=d.users;$('#adl').innerHTML=L.length?L.map(u=>`<div class="prow"><b>${esc(u.pseudo)}</b>${u.approved?'<span class="note">accepté</span>':`<button class="ib" data-acc="${u.id}">Accepter</button>`}<button class="lnk" data-ref="${u.id}">${u.approved?'Retirer l’accès':'Refuser'}</button></div>`).join(''):'Aucun membre pour l’instant.';
+      $$('[data-acc]').forEach(b=>b.onclick=async()=>{await api('/api/admin',{method:'POST',body:{id:+b.dataset.acc,approved:true}});toast('Accès accepté sur tous les sites');loadAd()});
+      $$('[data-ref]').forEach(b=>b.onclick=async()=>{if(!confirmOnce(b,'Confirmer'))return;const u=L.find(x=>x.id==b.dataset.ref);await api('/api/admin',{method:'POST',body:u.approved?{id:u.id,approved:false}:{id:u.id,remove:true}});loadAd()})}catch(e){$('#adl').textContent=e.message}};loadAd()}
+}
+$('#meBtn').onclick=()=>meMenu();
+$('#addFriend').onclick=()=>meMenu(true);
+
+/* ---------- règles ---------- */
+function rules(){
+  openDlg(`<div class="ph"><h2>Comment jouer</h2><button class="ib" data-close aria-label="Fermer">×</button></div>
+  <p>Chaque jour, <b>3 niveaux de 5 extraits</b>, les mêmes pour tout le monde. Un nouveau défi arrive chaque jour à minuit (heure de Paris).</p>
+  <p>Clique sur <b>Écouter l’extrait</b> : 5 secondes de musique, et <b>10 secondes</b> pour taper le titre de la chanson. Les petites fautes de frappe, les accents et les majuscules ne comptent pas. Chaque extrait ne s’écoute qu’une fois.</p>
+  <table class="pts"><tr><th>Niveau</th><th>Titre trouvé</th><th>Bonus rapidité</th><th>Artiste seulement</th></tr>
+  <tr><td>1 · Tubes</td><td>100</td><td>jusqu’à +50</td><td>30</td></tr>
+  <tr><td>2 · Connus</td><td>150</td><td>jusqu’à +75</td><td>45</td></tr>
+  <tr><td>3 · Pépites</td><td>200</td><td>jusqu’à +100</td><td>60</td></tr></table>
+  <p class="note" style="margin-top:10px">Bonus « sans faute » quand tu trouves les 5 titres d’un niveau : +50, +100 ou +150 points. Le bonus rapidité diminue à chaque seconde. Si tu ne trouves pas le titre mais que tu tapes le nom de l’artiste, tu gagnes 30 % des points.</p>
+  <p class="note">Les niveaux sont tous ouverts : joue-les dans l’ordre que tu veux. Le classement compare tes points à ceux de tes amis (les mêmes que sur Melodies), pour le jour, la semaine ou depuis le début.</p>
+  <div class="ph" style="margin-top:12px"><button class="btn" data-close>C’est parti</button></div>`);
+  try{localStorage.setItem('mday.rules','1')}catch(e){}
+}
+$('#helpBtn').onclick=rules;
+
+/* ---------- accueil ---------- */
+const stateOf=q=>q.state!=='done'?'':q.correct?'ok':q.artistOk?'half':'ko';
+const fmt=n=>Number(n||0).toLocaleString('fr-FR');
+function renderHome(){
+  $('#score').hidden=false;$('#score span').textContent=fmt(S.total);
+  $('#streak').hidden=!S.streak;$('#streak span').textContent=S.streak+(innerWidth<640?' j':S.streak>1?' jours':' jour');
+  const dstr=new Date(S.day+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+  $('#heroTxt').innerHTML=`<b style="color:var(--ink)">${esc(dstr.charAt(0).toUpperCase()+dstr.slice(1))}</b> · trois niveaux de cinq extraits de 5 secondes. Tu as 10 secondes pour taper le titre. Mêmes extraits pour tout le monde : à toi de battre tes amis.`;
+  $('#levels').innerHTML=S.levels.map((L,i)=>{
+    const done=L.questions.filter(q=>q.state==='done').length, pts=L.questions.reduce((s,q)=>s+(q.points||0),0), found=L.questions.filter(q=>q.correct).length;
+    const label=done===0?'Jouer':done<5?'Continuer':'Terminé';
+    return `<article class="lv" style="--c:${COL[i]}"><div class="top"><span class="n">NIVEAU ${L.level}</span><span class="pts">${done?fmt(pts)+' pts':''}</span></div>
+      <div><h2>${esc(L.name)}</h2><div class="note">${esc(L.hint)}</div></div>
+      <div class="dots" aria-label="${done} extraits joués sur 5, ${found} trouvés">${L.questions.map(q=>`<span class="dot ${stateOf(q)}"></span>`).join('')}</div>
+      <button class="btn ${done===5?'gh':''}" data-level="${L.level}" ${done===5?'disabled':''}>${label}${done&&done<5?` · ${done}/5`:''}</button></article>`}).join('');
+  const all=S.levels.flatMap(L=>L.questions);const done=all.filter(q=>q.state==='done');
+  $('#shareBtn').hidden=!done.length;
+  $('#recapSec').hidden=!done.length;
+  $('#recap').innerHTML=S.levels.flatMap(L=>L.questions.filter(q=>q.state==='done').map(q=>{const st=stateOf(q),R=q.reveal;return `<a class="rc ${st}" href="${esc(safeUrl(R.link))}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none" title="Écouter sur Deezer">${R.cover?`<img src="${esc(safeUrl(R.cover))}" alt="" loading="lazy">`:'<img alt="">'}<div><b>${esc(R.title)}</b><span>${esc(R.artist)} · ${R.style?esc(R.style):'niveau '+L.level}</span></div><i>${q.points?'+'+q.points:'0'}</i></a>`})).join('');
+}
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b)startLevel(+b.dataset.level)});
+
+let rP='day',rS='friends';
+$('#rPeriod').onclick=e=>{const b=e.target.closest('button');if(!b)return;rP=b.dataset.p;$$('#rPeriod button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadRank()};
+$('#rScope').onclick=e=>{const b=e.target.closest('button');if(!b)return;rS=b.dataset.s;$$('#rScope button').forEach(x=>x.setAttribute('aria-pressed',x===b));loadRank()};
+async function loadRank(){
+  const el=$('#rank');
+  try{const d=await api(`/api/day/ranking?period=${rP}&scope=${rS}`);
+    el.innerHTML=d.rows.length?d.rows.map(r=>`<div class="rrow ${r.me?'me':''}"><span class="r ${r.rank===1?'p1':''}">${r.rank}</span><b>${esc(r.pseudo)}${r.me?' <span class="note">(toi)</span>':''}</b><span class="f">${r.found} trouvé${r.found>1?'s':''}</span><span class="s">${fmt(r.points)}</span></div>`).join('')
+      :`<p class="note" style="padding:14px 16px;margin:0">${rS==='friends'?'Personne n’a encore joué parmi tes amis sur cette période. Lance-toi, ou ajoute des amis !':'Personne n’a encore joué sur cette période.'}</p>`}
+  catch(e){el.innerHTML=`<p class="note" style="padding:14px 16px;margin:0">${esc(e.message)}</p>`}
+}
+async function loadToday(){
+  try{S=await api('/api/day/today');renderHome();$('#home').hidden=false}
+  catch(e){$('#home').hidden=false;$('#levels').innerHTML=`<div class="lv" style="grid-column:1/-1"><h2>Pas encore prêt</h2><p class="note">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Réessayer</button></div>`}
+  loadRank();
+}
+
+/* ---------- partage ---------- */
+$('#shareBtn').onclick=async()=>{
+  const sq={ok:'🟩',half:'🟨',ko:'🟥','':'⬜'};
+  const d=new Date(S.day+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+  const txt=`Melodies day · ${d}\n`+S.levels.map(L=>`${L.name.padEnd(8,' ')} ${L.questions.map(q=>sq[stateOf(q)]).join('')}`).join('\n')+`\n${fmt(S.total)} points${S.streak>1?` · série de ${S.streak} jours`:''}\n${location.origin}`;
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);toast('Résultat copié : colle-le où tu veux')}
+  catch(e){openDlg(`<div class="ph"><h2>Mon résultat</h2><button class="ib" data-close aria-label="Fermer">×</button></div><textarea class="txt" style="height:150px;padding:10px;font-family:DM Mono,monospace" readonly>${esc(txt)}</textarea>`)}
+};
+
+/* ---------- partie ---------- */
+let lvl=0,cur=-1,audio=null,blobUrl=null,timer=0,stopT=0,deadline=0,answering=false,loadP=null;
+const vol=()=>+$('#vol').value;
+$('#vol').oninput=()=>{if(audio)audio.volume=vol();try{localStorage.setItem('mday.vol',$('#vol').value)}catch(e){}};
+try{const v=localStorage.getItem('mday.vol');if(v)$('#vol').value=v}catch(e){}
+function L(){return S.levels[lvl-1]}
+function paintDots(){$('#pDots').innerHTML=L().questions.map((q,i)=>`<i class="${i===cur&&q.state!=='done'?'cur':stateOf(q)}"></i>`).join('')}
+function cleanupAudio(){clearTimeout(stopT);if(audio){audio.pause();audio.src=''}audio=null;if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;loadP=null}
+function startLevel(n){lvl=n;$('#play').hidden=false;document.body.style.overflow='hidden';$('#pTitle').textContent=`Niveau ${n} · ${L().name}`;nextQuestion()}
+function quit(){clearInterval(timer);cleanupAudio();$('#play').hidden=true;document.body.style.overflow='';loadToday()}
+$('#quit').onclick=()=>{if(answering&&!confirmOnce($('#quit'),'Quitter ?'))return;quit()};
+function nextQuestion(){
+  clearInterval(timer);cleanupAudio();answering=false;
+  cur=L().questions.findIndex(q=>q.state!=='done');
+  paintDots();
+  if(cur<0)return levelDone();
+  $('#pBody').innerHTML=`<div class="note">Extrait ${cur+1} sur 5</div>
+    <div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" id="arc" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+      <div class="mid"><span class="sec" id="secs">10</span><span class="lbl">secondes pour répondre</span></div></div>
+    <div class="eq" id="eq">${'<i></i>'.repeat(7)}</div>
+    <button class="btn" id="go" style="height:54px;font-size:17px;padding:0 28px" disabled>Chargement de l’extrait…</button>
+    <p class="note" id="pNote">5 secondes de musique, 10 secondes pour taper le titre. Une seule écoute.</p>`;
+  loadP=loadAudio(lvl,cur);
+  loadP.then(()=>{const g=$('#go');if(g){g.disabled=false;g.textContent='▶ Écouter l’extrait';g.focus()}})
+    .catch(e=>{const g=$('#go');if(!g)return;if(e.status===409){return refreshState().then(nextQuestion)}g.disabled=false;g.textContent='Réessayer';g.onclick=()=>nextQuestion();$('#pNote').textContent=e.message||'Extrait indisponible pour le moment.'});
+  $('#go').onclick=()=>begin();
+}
+async function loadAudio(level,idx){
+  const url=`/api/day/audio?level=${level}&idx=${idx}`;
+  const r=await fetch(url+'&check=1',{credentials:'same-origin',cache:'no-store'});
+  if(!r.ok){const d=await r.json().catch(()=>({}));const e=new Error(d.error||'Extrait indisponible pour le moment.');e.status=r.status;throw e}
+  audio=new Audio();audio.preload='auto';audio.volume=vol();audio.src=url+'&t='+Date.now();
+  await new Promise((ok,ko)=>{const to=setTimeout(()=>ko(new Error('L’extrait met trop de temps à charger. Réessaie.')),20000);audio.oncanplaythrough=()=>{clearTimeout(to);ok()};audio.onerror=()=>{clearTimeout(to);ko(new Error('Extrait illisible sur cet appareil. Réessaie.'))};audio.load()});
+}
+async function begin(){
+  const g=$('#go');g.disabled=true;g.textContent='C’est parti…';
+  let st;try{st=await api('/api/day/start',{method:'POST',body:{level:lvl,idx:cur}})}catch(e){if(e.status===409){await refreshState();return nextQuestion()}g.disabled=false;g.textContent='▶ Écouter l’extrait';return toast(e.message)}
+  answering=true;
+  try{audio.currentTime=Math.min(st.offset,Math.max(0,(audio.duration||30)-st.extract-0.5))}catch(e){}
+  audio.play().catch(()=>{});
+  $('#eq').classList.add('on');
+  stopT=setTimeout(()=>{if(audio){audio.pause()}$('#eq')?.classList.remove('on')},st.extract*1000);
+  g.outerHTML=`<form class="ans" id="ansF" autocomplete="off"><input class="txt" id="guess" placeholder="Titre de la chanson" aria-label="Titre de la chanson" maxlength="120" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="btn">Valider</button></form>`;
+  $('#pNote').textContent='Tape le titre puis Entrée. Le nom de l’artiste seul rapporte un peu de points.';
+  $('#guess').focus();
+  $('#ansF').onsubmit=e=>{e.preventDefault();submit()};
+  deadline=performance.now()+st.seconds*1000;
+  const arc=$('#arc'),secs=$('#secs');
+  clearInterval(timer);timer=setInterval(()=>{
+    const left=Math.max(0,deadline-performance.now());
+    secs.textContent=Math.ceil(left/1000);arc.style.strokeDashoffset=326.7*(1-left/(st.seconds*1000));
+    if(left<3000)arc.style.stroke='var(--rd)';
+    if(left<=0){clearInterval(timer);submit()}
+  },50);
+}
+async function submit(){
+  if(!answering)return;answering=false;clearInterval(timer);
+  const guess=($('#guess')?.value||'').trim();
+  $('#ansF')?.querySelectorAll('input,button').forEach(x=>x.disabled=true);
+  let r;try{r=await api('/api/day/answer',{method:'POST',body:{level:lvl,idx:cur,guess}})}
+  catch(e){toast(e.message);await refreshState();return nextQuestion()}
+  if(audio){clearTimeout(stopT);audio.currentTime=Math.max(0,audio.currentTime-0.2);audio.play().catch(()=>{});stopT=setTimeout(()=>audio&&audio.pause(),8000)}
+  const q=L().questions[cur];Object.assign(q,{state:'done',correct:r.correct,artistOk:r.artistOk,points:r.points,guess,reveal:r.reveal});
+  S.total+=r.points;paintDots();
+  const st=stateOf(q);const R=r.reveal;
+  const verdict=r.correct?(r.bonus?'Sans faute !':['Bien joué !','Trouvé !','Excellent !'][cur%3]):r.artistOk?'Bon artiste !':r.late||!guess?'Temps écoulé':'Raté';
+  const last=L().questions.every(x=>x.state==='done');
+  $('#pBody').innerHTML=`<div class="res">${R.cover?`<img src="${esc(safeUrl(R.cover))}" alt="">`:''}
+    <div class="verdict ${st}">${verdict}</div>
+    <div><div class="tt">${esc(R.title)}</div><div class="ar">${esc(R.artist)}${R.album?' · '+esc(R.album):''}</div>${R.style?`<div class="note" style="margin-top:4px">${esc(R.style)}</div>`:''}</div>
+    ${guess&&!r.correct?`<div class="note">Ta réponse : « ${esc(guess)} »</div>`:''}
+    <div class="gain">${r.points?'+'+fmt(r.points)+' points':'0 point'}${r.bonus?` <span class="note">(dont ${r.bonus} de bonus sans faute)</span>`:''}</div>
+    <div class="ph" style="margin:6px 0 0;justify-content:center"><button class="btn" id="nx">${last?'Voir le résultat du niveau':'Extrait suivant'}</button><a class="btn gh" href="${esc(safeUrl(R.link))}" target="_blank" rel="noopener">Écouter en entier</a></div></div>`;
+  $('#nx').focus();$('#nx').onclick=()=>nextQuestion();
+}
+function levelDone(){
+  const qs=L().questions,found=qs.filter(q=>q.correct).length,pts=qs.reduce((s,q)=>s+(q.points||0),0);
+  const nextL=S.levels.find(x=>x.questions.some(q=>q.state!=='done'));
+  $('#pBody').innerHTML=`<div class="res"><div class="verdict ${found>=4?'ok':found>=2?'half':'ko'}">${found===5?'Sans faute !':found>=3?'Beau niveau !':'Niveau terminé'}</div>
+    <div class="tt">${found} titre${found>1?'s':''} trouvé${found>1?'s':''} sur 5</div><div class="gain">${fmt(pts)} points</div>
+    <div class="ph" style="justify-content:center;margin-top:8px">${nextL?`<button class="btn" id="nl">Niveau ${nextL.level} · ${esc(nextL.name)}</button>`:''}<button class="btn gh" id="hm">Voir le classement</button></div></div>`;
+  $('#hm').onclick=quit;const nl=$('#nl');if(nl)nl.onclick=()=>{cleanupAudio();startLevel(nextL.level)};
+}
+async function refreshState(){try{S=await api('/api/day/today')}catch(e){}}
+addEventListener('beforeunload',e=>{if(answering){e.preventDefault();e.returnValue=''}});
+
+/* ---------- application installable ---------- */
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('#installBtn').hidden=false});
+addEventListener('appinstalled',()=>{$('#installBtn').hidden=true;toast('Melodies day est installé')});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+$('#installBtn').onclick=async()=>{if(installEvt){installEvt.prompt();await installEvt.userChoice.catch(()=>{});installEvt=null;$('#installBtn').hidden=true}else openDlg(`<div class="ph"><h2>Installer l’appli</h2><button class="ib" data-close aria-label="Fermer">×</button></div><p class="note">Sur Mac avec Safari : menu <b>Fichier → Ajouter au Dock</b>. Sur iPhone ou iPad : bouton <b>Partager → Sur l’écran d’accueil</b>.</p>`)};
+if(!standalone&&/Safari/.test(navigator.userAgent)&&!/Chrome|Chromium|Edg/.test(navigator.userAgent))$('#installBtn').hidden=false;
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+
+/* ---------- démarrage ---------- */
+(async()=>{
+  let d;try{d=await api('/api/me')}catch(e){d=null}
+  if(!d){openDlg(`<h2>Melodies day</h2><p class="note">Le serveur ne répond pas. Vérifie ta connexion puis réessaie.</p><button class="btn" onclick="location.reload()">Réessayer</button>`,true);return}
+  ME=d.user;CONTACT=d.contact||'';
+  if(!ME)return authScreen('login');
+  if(!ME.approved)return pendingScreen();
+  $('#meBtn').hidden=false;$('#meBtn').textContent=ME.pseudo;
+  await loadToday();
+  let seen=false;try{seen=localStorage.getItem('mday.rules')==='1'}catch(e){}
+  if(!seen)rules();
+})();
+}
+</script>
+</body></html>
